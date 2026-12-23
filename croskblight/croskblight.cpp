@@ -623,7 +623,6 @@ CrosKBLightEvtInternalDeviceControl(
 		break;
 
 	case IOCTL_HID_READ_REPORT:
-	case IOCTL_HID_GET_INPUT_REPORT:
 		//
 		// Returns a report from the device into a class driver-supplied buffer.
 		// 
@@ -933,7 +932,7 @@ CrosKBLightGetString(
 	status = WdfRequestRetrieveOutputBuffer(Request,
 		lenID,
 		&pStringBuffer,
-		&lenID);
+		NULL); //The caller's buffer can be larger than the string
 
 	if (!NT_SUCCESS(status))
 	{
